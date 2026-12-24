@@ -1,0 +1,44 @@
+{
+  "default": "2.2.0",
+  "builds": [
+    {
+      "version": "2.2.0",
+      "android": {
+        "file": "android.wdio.native.app.v2.2.0.apk",
+        "sha256": "fe1d605ce099c73d93f33e5cbcb0df0bea437ce57aaaaf156b3b0fa1ca54931d",
+        "url": "https://github.com/webdriverio/native-demo-app/releases/download/v2.2.0/android.wdio.native.app.v2.2.0.apk"
+      },
+      "ios": {
+        "file": "ios.simulator.wdio.native.app.v2.2.0.zip",
+        "sha256": "84c7efda441f7a8ed37bb1527bae357de8a44a16f878996d52bdfd9d58a8c66a",
+        "url": "https://github.com/webdriverio/native-demo-app/releases/download/v2.2.0/ios.simulator.wdio.native.app.v2.2.0.zip"
+      }
+    },
+    {
+      "version": "2.1.0",
+      "android": {
+        "file": "android.wdio.native.app.v2.1.0.apk",
+        "sha256": "2b2fe128699389b7204be9987ba695b7982488005d64420917913a7eb768026e",
+        "url": "https://github.com/webdriverio/native-demo-app/releases/download/v2.1.0/android.wdio.native.app.v2.1.0.apk"
+      },
+      "ios": {
+        "file": "ios.simulator.wdio.native.app.v2.1.0.zip",
+        "sha256": "a7b7056aefea34e672409e9e0b2139cdd34f6b3348bc5d4b35a7fbfe41c7b1e7",
+        "url": "https://github.com/webdriverio/native-demo-app/releases/download/v2.1.0/ios.simulator.wdio.native.app.v2.1.0.zip"
+      }
+    },
+    {
+      "version": "2.0.0",
+      "android": {
+        "file": "android.wdio.native.app.v2.0.0.apk",
+        "sha256": "02d64688e1590be629200351f5670680734e5fc73b0b306fd56dfb00a6ecf8af",
+        "url": "https://github.com/webdriverio/native-demo-app/releases/download/v2.0.0/android.wdio.native.app.v2.0.0.apk"
+      },
+      "ios": {
+        "file": "ios.simulator.wdio.native.app.v2.0.0.zip",
+        "sha256": "f6ff04081bd09f72e9dc4cfd8bfcb5daee2c00a15122210e137fa7736a2e2824",
+        "url": "https://github.com/webdriverio/native-demo-app/releases/download/v2.0.0/ios.simulator.wdio.native.app.v2.0.0.zip"
+      }
+    }
+  ]
+}

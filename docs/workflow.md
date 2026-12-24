@@ -1,0 +1,80 @@
+---
+title: From idea to done
+type: guide
+---
+
+# From idea to done
+
+```mermaid
+flowchart TD
+  A["Idea: talk it through with Devin or Claude Code, or write a ticket by hand"] --> R{"Ready?"}
+  R -->|"Yes"| B["Todo"]
+  R -->|"Not yet"| L["Backlog"]
+  L -->|"A person claims it, and answers the open questions"| B
+  B --> C{"Who is assigned?"}
+  C -->|"Devin"| D["Cloud: Devin runs tickets-claim"]
+  C -->|"A person"| E["Local: that person runs tickets-claim"]
+  D --> F["Pull request, ticket in In Review"]
+  E --> F
+  F --> G["A person reviews and merges"]
+  G --> H["Ticket moves to Done"]
+```
+
+Linear and Devin are not connected yet, see [tools](tools.md).
+How to reach the board, and when a ticket is ready, is in [board](board.md).
+
+## Labels
+
+A ticket has exactly one label.
+
+| Label | The work |
+| --- | --- |
+| `ai-test` | Write a test case as an AI spec file. It does not mean a test of an AI |
+| `coded-test` | Write a coded test, or convert an AI spec file to code |
+| `repo` | Anything else: setup, docs, skills |
+
+## Rules
+
+- **The assignee does the work.** Assigning Devin starts Devin. Claiming a ticket locally assigns that person.
+- **Only ready tickets are built.** Claiming one from Backlog starts a talk to make it ready, not the work.
+- **A claimed ticket is not free.** Ask before taking it over.
+- **One ticket, one worktree, one branch, one pull request.** Do several tickets one after another.
+- **The pull request explains itself.** See [pull requests](pull-requests.md) for the title and the description.
+- **Only a person merges.** The merge moves the ticket to Done.
+- **Columns only show progress.** Moving a card by hand starts nothing. When a card and its pull request disagree, the pull request is right, so fix the card.
+
+## Worktrees
+
+A worktree is a second folder of the same repo, with its own branch.
+Several tickets can be open at once, and the main checkout stays on a clean `main`.
+
+The agent starts one without asking, unless the person wants something else:
+
+1. **Already in a worktree, with no other work in it?** Use it. `git worktree list` shows them, with the main checkout first.
+2. **Does your tool make worktrees?** Use its own way, such as `EnterWorktree` in Claude Code, so that the tool shows the worktree and can clean it up. If only the person can do that, ask them to, and stop there.
+3. **Otherwise** run `git fetch`, then `git worktree add ../vibe-testing-worktrees/<branch> -b <branch> origin/main`, and work in that folder.
+
+Some tools choose the branch name themselves.
+If the ticket ID is not in it, rename the branch with `git branch -m <name>` before the first push.
+
+A git hook runs `mise run setup` in every new worktree, so no tool needs its own setup script.
+Files that git ignores are not copied. The `builds` folders with app files are links to the main checkout, so every worktree has them.
+
+After the merge, remove the worktree in the tool that made it, or with `git worktree remove <folder>`.
+
+Devin needs none of this, because every session has its own computer.
+The [decision](decisions/worktrees.md) has the reason.
+
+## From AI spec to coded test
+
+An AI spec is a test case in plain text that an AI model runs.
+It is quick to write but costs a little on every run.
+A coded test is free to run.
+
+1. An `ai-test` ticket adds the spec file to the repo.
+2. The same work creates a `coded-test` ticket for that case in Backlog, for later.
+3. That ticket adds the coded test and deletes the spec file in the same pull request.
+
+The plan is one command and one report for both kinds.
+That is not built yet.
+See [writing tests](writing-tests.md) for the format, and [AI specs first, code later](decisions/ai-specs-first.md) for the reason.

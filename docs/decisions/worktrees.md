@@ -1,0 +1,22 @@
+---
+title: Each ticket gets a worktree
+type: decision
+date: 2026-12-24
+---
+
+# Each ticket gets a worktree
+
+An agent that works in the main checkout blocks it for everyone else, and mixes its changes with yours.
+A worktree per ticket avoids both.
+
+People use different tools, such as Orca, Paseo, Claude Code or a plain terminal.
+Each one keeps worktrees in its own place, and has its own file for setup commands.
+So we do not choose the tool or the folder.
+The repo only says when to use a worktree, and a git hook prepares it.
+
+App files are the only thing that worktrees share, through a link that `mise run setup` makes.
+They are large, and a file that someone adds in a worktree must not disappear with it.
+Packages come from pnpm's store, and skills are copied, so that a ticket can change them.
+
+The hook needs `mise run setup` to have run once in the main checkout.
+A tool that switches off git hooks needs `mise run setup` as its own setup command.
