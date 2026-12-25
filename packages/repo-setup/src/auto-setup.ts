@@ -11,8 +11,11 @@ export function installAutoSetup(checkout: string, setup: string): void {
   const command = [
     "auto_setup() {",
     '[ "$3" = 0 ] && return 0;', // git restored single files, the branch is the same
-    `if git merge-base --is-ancestor HEAD origin/main 2>/dev/null; then ${setup};`,
-    'else echo "This branch has code that is not in main yet. If you trust it, run: mise run setup" >&2; fi;',
+    // The full name, because a tag can also be called origin/main.
+    "if git merge-base --is-ancestor HEAD refs/remotes/origin/main 2>/dev/null",
+    // The files count too: after `git merge --squash` they are changed, and the commit is still main.
+    `&& git diff --quiet HEAD --; then ${setup};`,
+    'else echo "Setup did not run, because there is code here that is not in main yet. If you trust it, run: mise run setup" >&2; fi;',
     "}; auto_setup",
   ].join(" ");
   git("--replace-all", "hook.auto-setup.command", command);

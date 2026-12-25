@@ -66,3 +66,25 @@ test("restoring a file does not run setup", () => {
   git("checkout", "--quiet", "--", "file");
   expect(setupRan()).toBe(false);
 });
+
+test("a tag or a branch that is named origin/main does not count as main", () => {
+  git("switch", "--quiet", "-c", "stranger");
+  commit("not in main");
+  git("tag", "origin/main");
+  git("branch", "origin/main");
+  setupRan();
+  git("worktree", "add", "--quiet", "--detach", join(repo, "worktree"), "stranger");
+  expect(setupRan()).toBe(false);
+});
+
+test("files from other code do not run while the commit is still main", () => {
+  git("switch", "--quiet", "-c", "stranger");
+  writeFileSync(join(repo, "file"), "changed");
+  git("commit", "--quiet", "--no-gpg-sign", "-a", "-m", "not in main");
+  git("switch", "--quiet", "main");
+  setupRan();
+  git("merge", "--quiet", "--squash", "stranger");
+  expect(setupRan()).toBe(false);
+  git("switch", "--quiet", "-c", "mine");
+  expect(setupRan()).toBe(false);
+});

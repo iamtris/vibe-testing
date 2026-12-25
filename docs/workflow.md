@@ -59,7 +59,7 @@ If the ticket ID is not in it, rename the branch with `git branch -m <name>` bef
 
 A git hook runs `mise run setup` in a new worktree and after a pull, so no tool needs its own setup script.
 It does so only when the code is already in `main` on GitHub.
-For a branch with other commits, run `mise run setup` yourself.
+For a branch with other commits, or with changes that are not committed, run `mise run setup` yourself.
 
 > [!WARNING]
 > Setup and checks run code from the branch.
