@@ -1,5 +1,5 @@
 {
-  "name": "@vibe-testing/repo-setup",
+  "name": "@repo/repo-setup",
   "private": true,
   "type": "module",
   "scripts": {

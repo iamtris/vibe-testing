@@ -19,6 +19,7 @@ How we store, choose and test versions of a mobile app.
 | `mise run app:upload` | Checks new files, and uploads them as a new version |
 
 With more than one mobile app, add `--app <app>`.
+Add it also for the first upload of a new app. That creates its `builds.json`, with this version as the default.
 
 ## You received new app files
 

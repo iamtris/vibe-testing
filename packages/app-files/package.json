@@ -1,5 +1,5 @@
 {
-  "name": "@vibe-testing/app-files",
+  "name": "@repo/app-files",
   "private": true,
   "type": "module",
   "scripts": {

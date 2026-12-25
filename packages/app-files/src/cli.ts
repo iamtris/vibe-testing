@@ -9,6 +9,7 @@ import { execa } from "execa";
 import {
   addFile,
   type BuildFile,
+  buildsForUpload,
   filesFolder,
   findBuild,
   type LocalFile,
@@ -47,7 +48,7 @@ async function ask(question: string): Promise<string> {
 function chooseApp(): string {
   const apps = mobileApps();
   const app = values.app ?? (apps.length === 1 ? apps[0] : undefined);
-  if (!app) throw new Error(`Pass --app with one of: ${apps.join(", ")}`);
+  if (!app) throw new Error(`Pass --app with one of: ${apps.join(", ") || "none yet, so name the new app"}`);
   return app;
 }
 
@@ -162,7 +163,7 @@ async function upload(): Promise<void> {
   if (!/^\d+(\.\d+)+(-[\w.]+)?$/.test(version)) throw new Error(`"${version}" is not a version like 2.3.0.`);
   const release = `${app}-${version}`;
 
-  let updated = readBuilds(app);
+  let updated = buildsForUpload(app, version);
   for (const path of paths) {
     const platform = inspectFile(path, version);
     const file = releaseName(path);

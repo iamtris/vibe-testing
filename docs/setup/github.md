@@ -15,6 +15,7 @@ All under **Settings** of the repo.
 | Page | Setting | Why |
 | --- | --- | --- |
 | General | Wikis and Projects: off | The docs are in the repo, and the board is in Linear |
+| General | Template repository: on | People get a copy without our history, see [new home](../new-home.md) |
 | General | Issues: on | Renovate uses one for its overview |
 | General | Allow squash merging only, with "Pull request title and description" | One commit per pull request, with a useful message |
 | General | Automatically delete head branches: on | No old branches |
@@ -45,6 +46,7 @@ An agent that uses the owner's account can bypass the rules too.
 Remove the bypass when the setup is stable. With a team, also set `required_approving_review_count` to 1.
 
 Go to **Settings, Rules, Rulesets, New ruleset, Import a ruleset**, and import both files.
+When you removed the bypass, push the first commit before you import `main.json`. It would block that push.
 
 ## After the first push
 

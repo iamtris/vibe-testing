@@ -15,7 +15,7 @@ Messages of single commits in the branch do not matter.
 
 `<Area>: <what changed>`, in up to 70 characters.
 
-- **Area** is the part that a reader would search for: `Juice Shop`, `Demo app`, `DVLA`, `App files`, `Skills`, `Docs`, `Checks` or `Setup`.
+- **Area** is the part that a reader would search for: the name of the app, such as `Juice Shop`, or `App files`, `Skills`, `Docs`, `Checks` or `Setup`.
 - Say what is different now, not what you did.
 - No types such as `feat:` or `fix:`, and no ticket ID.
 

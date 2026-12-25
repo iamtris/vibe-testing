@@ -17,11 +17,12 @@ Tell your AI agent:
 > Read https://github.com/iamtris/vibe-testing/blob/main/docs/onboarding.md and onboard me.
 
 It checks your computer, helps with what is missing, and explains how we work.
+When you already have the repo, or it is private, say "onboard me" in its folder.
 To do it by hand, go on with the next part.
 
 ## Start
 
-You need a Mac with Apple silicon, or Windows, with [Git](https://git-scm.com) and [mise](https://mise.jdx.dev/getting-started.html).
+You need a Mac with Apple silicon, or Windows, with Git and mise. [First installs](docs/onboarding.md#first-installs) has the commands.
 On Windows, use Git Bash.
 WSL is not supported for development.
 

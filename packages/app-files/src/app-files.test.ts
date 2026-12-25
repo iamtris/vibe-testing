@@ -58,6 +58,14 @@ describe("addFile", () => {
     expect(versions(addFile(known, "2.2.0", "android", file("bbb")))).toEqual(["2.2.0", "2.1.0"]);
   });
 
+  test("starts the list of a new app", () => {
+    const list = addFile({ default: "1.0.0", builds: [] }, "1.0.0", "android", file("aaa"));
+    expect(checkBuilds(list)).toEqual({
+      default: "1.0.0",
+      builds: [{ version: "1.0.0", android: file("aaa") }],
+    });
+  });
+
   test("adds the missing platform to an existing version", () => {
     expect(addFile(known, "2.1.0", "ios", file("ccc")).builds).toEqual([
       { ...known.builds[0], ios: file("ccc") },

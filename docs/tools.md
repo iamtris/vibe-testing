@@ -25,7 +25,7 @@ Versions are in `mise.toml` and the `package.json` files.
 | Vitest | Tests our own scripts | Runs TypeScript as it is | `packages/` |
 | execa, fflate | Run other programs, and look inside app files | Small, and safe on Windows | `packages/app-files` |
 | grill-me, grilling | Skills that question a person until a plan is clear. Used for tickets in Backlog | By [Matt Pocock](https://github.com/mattpocock/skills), MIT. Copied unchanged from commit `688f28b`. To update, copy both folders again | `.agents/skills` |
-| gh | Stores app files in GitHub Releases | GitHub's own tool | `mise run app:upload` |
+| gh | Opens pull requests, and stores app files in GitHub Releases | GitHub's own tool | `mise.toml` |
 | GitHub Actions | Runs the checks on Linux, Windows and macOS | Free for public repos | `.github/workflows/checks.yml` |
 | Claude Code | Local agent | See [the decision](decisions/devin-and-claude-code.md) | `AGENTS.md`, `.mcp.json` |
 

@@ -29,6 +29,15 @@ export function readBuilds(app: string): Builds {
   return checkBuilds(JSON.parse(readFileSync(listPath(app), "utf8")));
 }
 
+/** The first upload of an app starts its list, and its version is the default. */
+export function buildsForUpload(app: string, version: string): Builds {
+  if (existsSync(listPath(app))) return readBuilds(app);
+  if (!existsSync(join(root, "apps", app))) {
+    throw new Error(`There is no folder apps/${app}. Create it with an overview.md first.`);
+  }
+  return { default: version, builds: [] };
+}
+
 /** People edit this file by hand, so a mistake is likely. Names the entry that is wrong. */
 export function checkBuilds(list: Builds): Builds {
   if (!Array.isArray(list.builds)) throw new Error('builds.json: "builds" must be a list.');

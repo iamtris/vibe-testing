@@ -52,7 +52,7 @@ The agent starts one without asking, unless the person wants something else:
 
 1. **Already in a worktree, with no other work in it?** Use it. `git worktree list` shows them, with the main checkout first.
 2. **Does your tool make worktrees?** Use its own way, such as `EnterWorktree` in Claude Code, so that the tool shows the worktree and can clean it up. If only the person can do that, ask them to, and stop there.
-3. **Otherwise** run `git fetch`, then `git worktree add ../vibe-testing-worktrees/<branch> -b <branch> origin/main`, and work in that folder.
+3. **Otherwise** run `git fetch`, then `git worktree add ../<repo>-worktrees/<branch> -b <branch> origin/main`, and work in that folder.
 
 Some tools choose the branch name themselves.
 If the ticket ID is not in it, rename the branch with `git branch -m <name>` before the first push.

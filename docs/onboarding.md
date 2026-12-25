@@ -23,37 +23,60 @@ Say so and go on.
 
 | Step | How to check | What to do when it is missing |
 | --- | --- | --- |
-| Computer | A Mac with Apple silicon, or Windows with Git Bash | Other systems are not supported. On Windows, do not use WSL |
-| Git | `git --version` is at least 2.54, and `git config user.name` and `user.email` have a value | [Install or update Git](https://git-scm.com), and set both. Also when it is set: show the email and ask if it is the right one, because it is public in every commit |
-| mise | `mise --version` is at least the `min_version` in `mise.toml` | [Install mise](https://mise.jdx.dev/getting-started.html), activate it in the shell, and open a new terminal |
-| The repo and its tools | `mise run check` passes | Follow "Start" in the [README](../README.md#start) |
+| Computer | A Mac with Apple silicon, or Windows with Git Bash | Other systems are not supported. On Windows, keep the repo out of WSL. Only Docker uses it, for its engine |
+| Git | `git --version` is at least 2.54, and `git config user.name` and `user.email` have a value | See [first installs](#first-installs), and set both with `git config --global user.name "..."` and `user.email`. Also when it is set: show the email and ask if it is the right one, because it is public in every commit |
+| mise | `mise --version` is at least the `min_version` in `mise.toml` | See [first installs](#first-installs) |
+| The repo and its tools | `mise run check` passes | Follow "Start" in the [README](../README.md#start). This also installs `gh`, for the next step |
 | GitHub | `gh repo view --json viewerPermission` says `WRITE`, `MAINTAIN` or `ADMIN` | Run `gh auth login`. `gh auth status` shows which accounts are signed in. Ask which one is for this repo, and let the person run `gh auth switch`. If the permission is still missing, ask the owner of the repo for access |
-| Linear, later | The Linear MCP server can list the tickets of the team | Ask the owner for an invitation. Then, in Claude Code, run `/mcp`, choose `linear` and sign in |
+| Linear, later | The Linear MCP server can list the tickets of the team | Ask the owner for an invitation. Then connect the agent, as described in [the board](board.md#access) |
 | Your key for secrets, later | `fnox provider test age` passes | See [your key](#your-key-for-secrets) |
 | Docker, later | `docker info` shows a server | See "Docker" in the [README](../README.md#docker) |
 | Mobile app files, only for mobile tests | `mise run app:list` shows files on this machine | `mise run app:download` |
 
-Devin needs nothing from a new developer.
+## First installs
+
+Only Git and mise. mise installs everything else, at the right version.
+
+On a Mac, in the terminal:
+
+```sh
+brew install git mise
+echo 'eval "$(mise activate zsh)"' >> ~/.zshrc
+```
+
+On Windows, first in PowerShell:
+
+```powershell
+winget install --id Git.Git -e --source winget
+irm https://mise.run/powershell | iex
+```
+
+Then in a new Git Bash window, which you use for everything after this:
+
+```sh
+echo 'eval "$(mise activate bash)"' >> ~/.bashrc
+```
+
+Then open a new terminal, and run `mise doctor` there. It must say `activated: yes`.
+An agent asks the person to run it, because it can say `no` in the shell of an agent.
+When it says `no` in Git Bash, run `echo '. ~/.bashrc' >> ~/.bash_profile` and open it again.
+
+- **Git is too old:** `brew upgrade git`, or `winget upgrade --id Git.Git -e --source winget`. Our own git hook, and its tests, need 2.54.
+- **No Homebrew, or a company manages the computer:** use the installers of [Git](https://git-scm.com) and [mise](https://mise.jdx.dev/installing-mise.html), or ask the IT team.
 
 ## Your key for secrets
 
-Not set up yet, see [tools](tools.md).
-These are the steps from fnox's guide, to be corrected when we set it up.
-mise will then install `fnox` and `age-keygen` too.
+Not set up yet, see [tools](tools.md). The commands come here when it is.
 
 Everyone has a pair of keys.
 The **public key** locks a secret, and everyone may see it.
 The **private key** opens it, and never leaves your computer.
 
-The new developer runs the `age-keygen` commands in their own terminal, not through the agent, because they use the private key.
+1. **New developer:** creates the pair, in their own terminal and not through the agent, and adds the public key to `fnox.toml` with a pull request.
+2. **Someone who already has access:** checks that the key is really theirs, and locks all secrets again on that branch, now also for the new key.
+3. **New developer:** pulls, and can open the secrets.
 
-1. **New developer:** create the pair with `age-keygen -o ~/.config/fnox/age.txt`. When that file already exists, use it, because a new one would lock you out of other projects.
-2. **New developer:** show the public key with `age-keygen -y ~/.config/fnox/age.txt`. Add it to the list of recipients in `fnox.toml`, under your name, and open a pull request.
-3. **Someone who already has access:** check with the new developer that the key is really theirs. Then run `fnox reencrypt -p age` on that branch, push, and merge.
-4. **New developer:** pull, and run `fnox provider test age`.
-
-Step 3 cannot be skipped.
-The old secrets are not locked with the new key yet, and only someone who can open them can lock them again.
+Nobody can do step 2 for themselves, because only someone who can open the secrets can lock them again.
 
 ## After the setup
 
@@ -65,5 +88,5 @@ If a step was wrong or missing, fix this page in the first pull request.
 
 ## For the owner
 
-- **Someone joins:** give write access on GitHub, invite them to the Linear team, and do step 3 above.
-- **Someone leaves:** remove both, remove their public key from `fnox.toml`, and run `fnox reencrypt -p age`. Then change the passwords and keys themselves, because the old versions in git still open with the old key.
+- **Someone joins:** give write access on GitHub, invite them to the Linear team, and do step 2 above.
+- **Someone leaves:** remove both, remove their public key from `fnox.toml`, and lock all secrets again. Then change the passwords and keys themselves, because the old versions in git still open with the old key.
