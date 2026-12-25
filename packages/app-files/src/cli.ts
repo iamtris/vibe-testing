@@ -150,7 +150,9 @@ async function repoForUpload(): Promise<Repo> {
 
 /** GitHub replaces spaces in file names, so we do it first. The name in the list must match. */
 function releaseName(path: string): string {
-  return basename(path).replaceAll(/[^\w.-]/g, ".");
+  return basename(path)
+    .replaceAll(/[^\w.-]/g, ".")
+    .replace(/^\W+/, "");
 }
 
 async function upload(): Promise<void> {

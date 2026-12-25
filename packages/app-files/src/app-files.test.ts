@@ -49,7 +49,7 @@ describe("inspectFile", () => {
   });
 });
 
-const file = (sha256: string) => ({ file: "b", sha256, release: "demo" });
+const file = (sha256: string) => ({ file: "b.apk", sha256, release: "demo" });
 const known: Builds = { default: "2.1.0", builds: [{ version: "2.1.0", android: file("aaa") }] };
 const versions = (list: Builds) => list.builds.map((build) => build.version);
 
@@ -92,6 +92,17 @@ describe("checkBuilds", () => {
   test("names an entry without a checksum", () => {
     const list = { default: "2.1.0", builds: [{ version: "2.1.0", ios: file("") }] };
     expect(() => checkBuilds(list)).toThrow("2.1.0 ios needs");
+  });
+
+  test.each([
+    ["a name that leaves the folder", { ...file("aaa"), file: "../../evil.apk" }],
+    ["a Windows path", { ...file("aaa"), file: "..\\evil.apk" }],
+    ["a file that is not an app", { ...file("aaa"), file: "package.json" }],
+    ["an address without https", { file: "a.apk", sha256: "aaa", url: "http://example.com/a.apk" }],
+    ["a release that looks like an option", { ...file("aaa"), release: "--repo=evil" }],
+  ])("refuses %s", (_, android) => {
+    const list = { default: "2.1.0", builds: [{ version: "2.1.0", android }] };
+    expect(() => checkBuilds(list)).toThrow("plain file name");
   });
 
   test("refuses a default that is not in the list", () => {

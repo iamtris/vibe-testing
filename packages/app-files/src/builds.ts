@@ -42,6 +42,13 @@ export function checkBuilds(list: Builds): Builds {
           `builds.json: ${build.version} ${platform} needs "file", "sha256", and "release" or "url".`,
         );
       }
+      // The list can come from a stranger's branch, and a name such as ../../x would write outside the folder.
+      const source = "url" in file ? file.url.startsWith("https://") : /^\w[\w.-]*$/.test(file.release);
+      if (!/^\w[\w.-]*\.(apk|zip)$/i.test(file.file) || !source) {
+        throw new Error(
+          `builds.json: ${build.version} ${platform} needs a plain file name that ends in .apk or .zip, and an https address or a plain release name.`,
+        );
+      }
     }
   }
   findBuild(list, list.default);
