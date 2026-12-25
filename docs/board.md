@@ -24,7 +24,7 @@ Do not keep tickets anywhere else.
 | Status | Meaning |
 | --- | --- |
 | Backlog | Needs a decision from a person first: only an idea, unclear, or too big |
-| Todo | Ready. Anyone can start, without asking first |
+| Todo | Ready. Anyone can start without asking first, unless it [waits for another ticket](#waiting-for-another-ticket) |
 | In Progress | Someone is working on it |
 | In Review | A pull request waits for a person |
 | Done | Merged |
@@ -38,6 +38,11 @@ A ticket is **ready** when:
 - it has exactly one label, and a "Done when" list that someone can check
 - it fits in one pull request
 - it has no open questions
+
+## Waiting for another ticket
+
+When a ticket can only start after another one, set **blocked by** on it in Linear, and not only in the text.
+It can still be in Todo, but nobody claims it before the other one is Done.
 
 ## Pull requests
 

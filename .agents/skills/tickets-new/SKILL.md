@@ -7,10 +7,11 @@ description: Creates one or more tickets on the project board from a request or 
 
 1. Read [docs/board.md](../../../docs/board.md) for how to reach the board, and [docs/workflow.md](../../../docs/workflow.md) for the labels.
 2. Search the board for a ticket that already covers the request. If there is one, say so and offer to update it.
-3. Split the request so that each ticket fits in one pull request.
+3. Split the request into tickets that each fit in one pull request, and that each deliver something a person can see or check. One test case with its page is such a ticket. "All the pages first" and "part 1 of 3" are not.
 4. If one short question would make a ticket ready, ask it. Ask only what changes the ticket.
-5. Create the tickets with exactly one label each. A new test gets `ai-test`, unless the person asks for code. Use Todo when the ticket is ready, as described in [the board](../../../docs/board.md#statuses). Otherwise use Backlog: it is only an idea, still unclear, or too big to split without decisions. When still in doubt, use Backlog.
-6. Reply with a link to each ticket and its status. For one in Backlog, say what is missing, and that claiming it starts the talk to clear it up.
+5. For more than one ticket, first show the list: title, status, what it delivers, and which ticket it has to wait for. Create them after a yes.
+6. Create the tickets with exactly one label each. When one has to wait for another, create the other one first, and set "blocked by" on the board. A new test gets `ai-test`, unless the person asks for code. Use Todo when the ticket is ready, as described in [the board](../../../docs/board.md#statuses). Otherwise use Backlog: it is only an idea, still unclear, or too big to split without decisions. When still in doubt, use Backlog.
+7. Reply with a link to each ticket and its status. For one in Backlog, say what is missing, and that claiming it starts the talk to clear it up.
 
 ## What a ticket says
 
@@ -20,4 +21,6 @@ description: Creates one or more tickets on the project board from a request or 
 - **Open questions**, only in Backlog: what a person still has to decide.
 - **Test case**, for `ai-test` and `coded-test`: the app, the platform, the role of the user, the steps and the expected results.
 
+Describe the result, not the files or the code, because those change before someone starts.
+Only a link to the AI spec that a ticket converts is fine.
 Never put a username, a password or a key in a ticket. Name the role instead.

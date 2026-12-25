@@ -24,7 +24,7 @@ When a ticket in Todo turns out to be unclear, tell the person and offer the sam
 
 ## For each ticket in Todo
 
-1. **Check that it is free.** Stop and ask when someone else is assigned, a pull request is open, it is already Done, or it does not meet "ready".
+1. **Check that it is free.** Stop and ask when someone else is assigned, a pull request is open, it is already Done, it is blocked by a ticket that is not Done, or it does not meet "ready". For a blocked one, name the ticket that has to come first and offer that one.
 2. **Start a worktree** with a new branch from the newest `main`, following [worktrees](../../../docs/workflow.md#worktrees). Put the ticket ID in the branch name.
 3. **Take it.** Assign it to the person you work for, or to yourself if you are Devin. Move it to In Progress.
 4. **Do the work of its label**, as described below.
