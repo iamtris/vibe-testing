@@ -19,6 +19,7 @@ run = [
   "pnpm install",
   "node packages/repo-setup/src/sync-skills.ts",
   "node packages/app-files/src/share-folder.ts",
+  "node packages/repo-setup/src/auto-setup.ts",
   "hk install --mise",
 ]
 

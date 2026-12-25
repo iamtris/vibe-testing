@@ -24,7 +24,7 @@ Say so and go on.
 | Step | How to check | What to do when it is missing |
 | --- | --- | --- |
 | Computer | A Mac with Apple silicon, or Windows with Git Bash | Other systems are not supported. On Windows, do not use WSL |
-| Git | `git --version`, and `git config user.name` and `user.email` have a value | [Install Git](https://git-scm.com), and set both. Also when it is set: show the email and ask if it is the right one, because it is public in every commit |
+| Git | `git --version` is at least 2.54, and `git config user.name` and `user.email` have a value | [Install or update Git](https://git-scm.com), and set both. Also when it is set: show the email and ask if it is the right one, because it is public in every commit |
 | mise | `mise --version` is at least the `min_version` in `mise.toml` | [Install mise](https://mise.jdx.dev/getting-started.html), activate it in the shell, and open a new terminal |
 | The repo and its tools | `mise run check` passes | Follow "Start" in the [README](../README.md#start) |
 | GitHub | `gh repo view --json viewerPermission` says `WRITE`, `MAINTAIN` or `ADMIN` | Run `gh auth login`. `gh auth status` shows which accounts are signed in. Ask which one is for this repo, and let the person run `gh auth switch`. If the permission is still missing, ask the owner of the repo for access |

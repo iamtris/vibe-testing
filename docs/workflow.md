@@ -57,7 +57,14 @@ The agent starts one without asking, unless the person wants something else:
 Some tools choose the branch name themselves.
 If the ticket ID is not in it, rename the branch with `git branch -m <name>` before the first push.
 
-A git hook runs `mise run setup` in every new worktree, so no tool needs its own setup script.
+A git hook runs `mise run setup` in a new worktree and after a pull, so no tool needs its own setup script.
+It does so only when the code is already in `main` on GitHub.
+For a branch with other commits, run `mise run setup` yourself.
+
+> [!WARNING]
+> Setup and checks run code from the branch.
+> Read the changes of a person you do not know on GitHub first, before you run or commit anything on their branch.
+
 Files that git ignores are not copied. On macOS the `builds` folders with app files are links to the main checkout. On Windows, run `mise run app:download` when you need them.
 
 After the merge, remove the worktree in the tool that made it, or with `git worktree remove <folder>`.
