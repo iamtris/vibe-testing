@@ -1,4 +1,4 @@
-// App files are large, so all worktrees use the `builds` folders of the main checkout, through a link.
+// App files are large, so on macOS all worktrees use the `builds` folders of the main checkout, through a link.
 // `mise run setup` runs this, also in every new worktree.
 import { execFileSync } from "node:child_process";
 import {
@@ -21,9 +21,13 @@ export function shareFolders(checkout: string): void {
 
   for (const app of readdirSync(join(checkout, "apps"))) {
     if (!existsSync(join(checkout, "apps", app, "builds.json"))) continue;
+    const folder = join(checkout, "apps", app, "builds");
     const shared = join(main, "apps", app, "builds");
     mkdirSync(shared, { recursive: true });
-    if (!isMain) link(shared, join(checkout, "apps", app, "builds"));
+    if (isMain) continue;
+    // On Windows, `git worktree remove` cannot handle a link to a folder, and may empty the shared one.
+    if (process.platform === "win32") mkdirSync(folder, { recursive: true });
+    else link(shared, folder);
   }
 }
 
@@ -33,8 +37,7 @@ function link(shared: string, folder: string): void {
   else if (current && readdirSync(folder).length > 0) {
     throw new Error(`${folder} has files of its own. Move them to ${shared}, then run again.`);
   } else if (current) rmdirSync(folder);
-  // On Windows a junction needs no admin rights, unlike a symlink. Other systems ignore the word.
-  symlinkSync(shared, folder, "junction");
+  symlinkSync(shared, folder);
 }
 
 if (import.meta.main) shareFolders(resolve(import.meta.dirname, "../../.."));

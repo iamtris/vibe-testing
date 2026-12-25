@@ -58,7 +58,7 @@ Some tools choose the branch name themselves.
 If the ticket ID is not in it, rename the branch with `git branch -m <name>` before the first push.
 
 A git hook runs `mise run setup` in every new worktree, so no tool needs its own setup script.
-Files that git ignores are not copied. The `builds` folders with app files are links to the main checkout, so every worktree has them.
+Files that git ignores are not copied. On macOS the `builds` folders with app files are links to the main checkout. On Windows, run `mise run app:download` when you need them.
 
 After the merge, remove the worktree in the tool that made it, or with `git worktree remove <folder>`.
 

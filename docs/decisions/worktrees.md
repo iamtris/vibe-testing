@@ -14,8 +14,9 @@ Each one keeps worktrees in its own place, and has its own file for setup comman
 So we do not choose the tool or the folder.
 The repo only says when to use a worktree, and a git hook prepares it.
 
-App files are the only thing that worktrees share, through a link that `mise run setup` makes.
+App files are the only thing that worktrees share, through a link that `mise run setup` makes on macOS.
 They are large, and a file that someone adds in a worktree must not disappear with it.
+On Windows there is no link. Our test showed that git leaves the worktree behind when it holds one, and others report that git deleted the shared files.
 Packages come from pnpm's store, and skills are copied, so that a ticket can change them.
 
 The hook needs `mise run setup` to have run once in the main checkout.

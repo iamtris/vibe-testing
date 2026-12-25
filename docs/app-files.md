@@ -9,7 +9,8 @@ How we store, choose and test versions of a mobile app.
 
 - The files are in **GitHub Releases** of this repo, one release per version.
 - The list of versions we test is in **git**, in `apps/<app>/builds.json`, last added first. Each file has a checksum, so everyone tests the same file.
-- Files on your own machine go into `apps/<app>/builds/`, which git ignores. `mise run setup` creates it. In a worktree it is a link to the folder of the main checkout, so all worktrees share the files, and they stay when a worktree is removed.
+- Files on your own machine go into `apps/<app>/builds/`, which git ignores. `mise run setup` creates it. In a worktree on macOS it is a link to the folder of the main checkout, so all worktrees share the files, and they stay when a worktree is removed.
+- On Windows each worktree has its own folder. Run `mise run app:download` there, and keep files that you need for longer in the main checkout.
 
 | Command | What it does |
 | --- | --- |

@@ -126,15 +126,14 @@ function repoWithWorktree() {
   return { main, worktree, git };
 }
 
-describe("shareFolders", () => {
+describe.skipIf(process.platform === "win32")("shareFolders", () => {
   test("a file added in a worktree is in the main checkout, and stays when the worktree is removed", () => {
     const { main, worktree, git } = repoWithWorktree();
     shareFolders(main);
     shareFolders(worktree);
     shareFolders(worktree); // setup runs again on every branch switch
     writeFileSync(join(worktree, "apps/demo/builds/a.apk"), "");
-    // Tools remove worktrees with --force. On Windows, some versions of git then empty the linked folder.
-    git("worktree", "remove", "--force", worktree);
+    git("worktree", "remove", "--force", worktree); // as tools do
     expect(existsSync(worktree)).toBe(false);
     expect(readdirSync(join(main, "apps/demo/builds"))).toEqual(["a.apk"]);
   });
@@ -146,3 +145,17 @@ describe("shareFolders", () => {
     expect(() => shareFolders(worktree)).toThrow("has files of its own");
   });
 });
+
+test.runIf(process.platform === "win32")(
+  "on Windows a worktree has its own folder, and can be removed",
+  () => {
+    const { main, worktree, git } = repoWithWorktree();
+    shareFolders(main);
+    shareFolders(worktree);
+    writeFileSync(join(main, "apps/demo/builds/a.apk"), "");
+    expect(readdirSync(join(worktree, "apps/demo/builds"))).toEqual([]);
+    git("worktree", "remove", "--force", worktree);
+    expect(existsSync(worktree)).toBe(false);
+    expect(readdirSync(join(main, "apps/demo/builds"))).toEqual(["a.apk"]);
+  },
+);
