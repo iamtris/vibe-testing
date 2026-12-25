@@ -32,17 +32,22 @@ When a workflow needs a new action, add it to the list on the Actions page and t
 
 ## Protect the main branch
 
-The rules are in `.github/rulesets/main.json`: no direct pushes, no deleting, only squash merges, and the three checks must pass.
+| File in `.github/rulesets/` | Rules | Who can bypass it |
+| --- | --- | --- |
+| `main-history.json` | Nobody deletes or overwrites `main` | Nobody |
+| `main.json` | Changes come through a pull request, only squash merges, and the three checks must pass | Admins of the repo |
+
 There is no required approval, because GitHub does not let people approve their own pull request.
-With a team, set `required_approving_review_count` to 1.
 
-1. Go to **Settings, Rules, Rulesets, New ruleset, Import a ruleset**, and choose that file. It arrives switched off.
-2. Push the first commit, and wait until all three checks are green.
-3. Open the ruleset, and set the enforcement status to **Active**.
+The admins' bypass lets the owner push straight to `main` while the setup still changes a lot.
+It includes the checks: GitHub runs them only after a push, so requiring them would block every direct push.
+An agent that uses the owner's account can bypass the rules too.
+Remove the bypass when the setup is stable. With a team, also set `required_approving_review_count` to 1.
 
-Active rules would block that first push, so keep this order.
+Go to **Settings, Rules, Rulesets, New ruleset, Import a ruleset**, and import both files.
 
 ## After the first push
 
-- **Advanced Security, CodeQL analysis:** choose the default setup. It needs code to look at.
+- **Advanced Security, CodeQL analysis:** choose **Set up, Default**, and keep the suggested values. GitHub then scans the code on every push to `main`, on pull requests and once a week. It needs code to look at.
+- GitHub may ask the person to confirm access when saving settings. The page then loses what was filled in, so check that it was saved.
 - **Pages:** not needed until reports exist.
