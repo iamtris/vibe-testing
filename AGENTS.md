@@ -14,6 +14,7 @@ No test of an app can run yet, see [tools](docs/tools.md).
 | How does work go from idea to done? | [docs/workflow.md](docs/workflow.md) |
 | How do I read or change a ticket? | [docs/board.md](docs/board.md) |
 | Which tools do we use, and which are not set up yet? | [docs/tools.md](docs/tools.md) |
+| How is the GitHub repo configured? | [docs/setup/github.md](docs/setup/github.md) |
 | How do I set this repo up elsewhere, or use it for a real app? | [docs/new-home.md](docs/new-home.md) |
 | Why was something chosen? | [docs/decisions/](docs/decisions/index.md) |
 | How do I write code? | [docs/writing-code.md](docs/writing-code.md) |

@@ -25,6 +25,7 @@ Say so and go on.
 | --- | --- | --- |
 | Computer | A Mac with Apple silicon, or Windows with Git Bash | Other systems are not supported. On Windows, keep the repo out of WSL. Only Docker uses it, for its engine |
 | Git | `git --version` is at least 2.54, and `git config user.name` and `user.email` have a value | See [first installs](#first-installs), and set both with `git config --global user.name "..."` and `user.email`. Also when it is set: show the email and ask if it is the right one, because it is public in every commit |
+| Signed commits | `git config commit.gpgsign` says `true`, and `git config user.signingkey` has a value | See [signed commits](#signed-commits). GitHub refuses other commits on `main` |
 | mise | `mise --version` is at least the `min_version` in `mise.toml` | See [first installs](#first-installs) |
 | The repo and its tools | `mise run check` passes | Follow "Start" in the [README](../README.md#start). This also installs `gh`, for the next step |
 | GitHub | `gh repo view --json viewerPermission` says `WRITE`, `MAINTAIN` or `ADMIN` | Run `gh auth login`. `gh auth status` shows which accounts are signed in. Ask which one is for this repo, and let the person run `gh auth switch`. If the permission is still missing, ask the owner of the repo for access |
@@ -63,6 +64,25 @@ When it says `no` in Git Bash, run `echo '. ~/.bashrc' >> ~/.bash_profile` and o
 
 - **Git is too old:** `brew upgrade git`, or `winget upgrade --id Git.Git -e --source winget`. Our own git hook, and its tests, need 2.54.
 - **No Homebrew, or a company manages the computer:** use the installers of [Git](https://git-scm.com) and [mise](https://mise.jdx.dev/installing-mise.html), or ask the IT team.
+
+## Signed commits
+
+When you already sign commits, only check that the newest one has the mark **Verified** on GitHub.
+Otherwise use an SSH key, which works the same on a Mac and in Git Bash.
+The person runs these in their own terminal, because the first one asks for a passphrase:
+
+```sh
+ssh-keygen -t ed25519 -f ~/.ssh/github_signing
+git config --global gpg.format ssh
+git config --global user.signingkey ~/.ssh/github_signing.pub
+git config --global commit.gpgsign true
+cat ~/.ssh/github_signing.pub
+```
+
+Then add the last line that it printed on GitHub, under **Settings, SSH and GPG keys, New SSH key**, with the type **Signing Key**.
+The email in `git config user.email` must be a verified email of that GitHub account.
+
+An agent cannot type the passphrase. On a Mac, `ssh-add ~/.ssh/github_signing` in your terminal unlocks the key until you restart. Elsewhere, commit yourself when the agent cannot.
 
 ## Your key for secrets
 
